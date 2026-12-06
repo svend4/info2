@@ -1,381 +1,394 @@
-# T-Hub: Тезаурус-Хаб программного кода
+# INFO2 — T-Hub: Четырехуровневая архитектура интернет-приложений
 
-> Революционная платформа для управления программными компонентами, основанная на принципах уникальности, дедупликации и централизованного реестра.
+## 🎯 Обзор
 
----
+INFO2 (T-Hub) — это **исчерпывающее руководство** по архитектуре современных веб-приложений, структурированное на **4 уровня абстракции**: от операционной системы до микросервисной архитектуры.
 
-## Концепция
+Проект предоставляет:
+- 35,000+ строк подробной документации
+- 4-уровневую архитектуру с полным описанием каждого уровня
+- Примеры реализации для всех типов приложений
+- Практические решения для modern web development
+- Data structures и best practices
+- Roadmap для 2026-2028
 
-**T-Hub** — это решение проблемы дублирования кода в современной разработке ПО. Подобно тому, как Wikipedia упорядочила знания человечества, а Amazon — мировую торговлю, T-Hub стремится упорядочить программный код.
-
-### Ключевая проблема
-
-Современные магазины приложений (Google Play, App Store, npm, GitHub) содержат **миллионы приложений с 80-90% дублирующегося кода**. Это приводит к:
-
-- ❌ Избыточному использованию хранилища
-- ❌ Дублированию усилий разработчиков
-- ❌ Несогласованности версий библиотек
-- ❌ Проблемам безопасности
-- ❌ Высокой сложности поддержки
-
-### Решение T-Hub
-
-✅ **Единый реестр уникальных компонентов** — каждый компонент существует в единственном экземпляре
-✅ **Автоматическая дедупликация** — предотвращение повторов
-✅ **Content-addressed storage** — компоненты идентифицируются по хешу содержимого
-✅ **Умное разрешение зависимостей** — автоматическое построение графа зависимостей
-✅ **Проверка качества** — автоматизированные проверки безопасности и качества кода
-
----
-
-## Архитектура
-
-T-Hub построен на 4-уровневой архитектуре:
+## 🏗️ Четырехуровневая архитектура
 
 ```
-┌─────────────────────────────────────────────┐
-│   Уровень 4: Микросервисы и приложения      │
-│   (Собираются из компонентов T-Hub)         │
-└─────────────────────────────────────────────┘
-                    ↑
-┌─────────────────────────────────────────────┐
-│   Уровень 3: Оркестрация и T-Hub Engine     │
-│   (Kubernetes + T-Hub Core)                 │
-│   • Функциональные кластеры                 │
-│   • Дедупликация                            │
-│   • Dependency resolution                   │
-└─────────────────────────────────────────────┘
-                    ↑
-┌─────────────────────────────────────────────┐
-│   Уровень 2: Контейнеризация                │
-│   (Docker)                                   │
-└─────────────────────────────────────────────┘
-                    ↑
-┌─────────────────────────────────────────────┐
-│   Уровень 1: Операционная система           │
-│   (Linux, Windows, macOS)                   │
-└─────────────────────────────────────────────┘
+Уровень 1: OS Layer (Linux, Windows, macOS, Unix)
+        ↓
+Уровень 2: Containerization Layer (Docker, Container Runtime)
+        ↓
+Уровень 3: Orchestration & T-Hub Layer (Kubernetes, Component Registry)
+        ↓
+Уровень 4: Microservices Layer (E-commerce, Social, CMS, Custom Apps)
 ```
+
+## 📋 Быстрый старт
+
+### Для новичков (10 минут)
+
+1. Прочитайте `01-DEFINITIONS.md` — основные концепции
+   - Программа vs Приложение vs Web-приложение
+   - Типы и классификация
+
+2. Изучите `02-COMMON-FUNCTIONS.md` — общие функции
+   - Database interactions
+   - Authentication & Security
+   - API Management
+
+3. Посмотрите `04-THUB-CONCEPT.md` — T-Hub концепция
+   - Architecture overview
+   - Component registry
+   - Clustering strategy
+
+### Для архитекторов (30 минут)
+
+1. `03-ARCHITECTURE.md` — детальная архитектура (28,606 слов)
+   - Level 1: OS Layer
+   - Level 2: Container Layer
+   - Level 3: Orchestration Layer
+   - Level 4: Microservices Layer
+
+2. `04-THUB-CONCEPT.md` — T-Hub система (35,677 слов)
+   - Component Registry
+   - Dependency Resolution
+   - Deduplication Engine
+
+3. `05-DATA-STRUCTURE.md` — структуры данных (24,053 слова)
+   - Relational databases
+   - NoSQL solutions
+   - Cache strategies
+
+## 🚀 Ключевые концепции
+
+### УРОВЕНЬ 1: OS Layer
+Поддерживаемые ОС: Linux, Windows Server, macOS, Unix-like
+Требования: Kernel 4.0+, cgroups, namespaces, POSIX API
+
+### УРОВЕНЬ 2: Containerization Layer
+Компоненты: Docker контейнеры, Container runtime, Image registry
+Преимущества: Полная изоляция, Портируемость, Быстрый запуск
+
+### УРОВЕНЬ 3: Orchestration & T-Hub Layer
+Компоненты:
+- Kubernetes Cluster (Pod Management, Service Mesh, Load Balancing)
+- T-HUB Core Engine (Component Registry, Dependency Resolution)
+- Functional Clusters (Auth, API, Data, UI, Security, Cache, Queue, Storage, Analytics)
+
+### УРОВЕНЬ 4: Microservices Layer
+Примеры: E-commerce, Social networks, CMS системы, Custom applications
+Характеристики: Независимая разработка, Слабая связанность, Масштабируемость
+
+## 📚 Содержимое проекта
+
+Основные документы:
+| Файл | Объем | Содержимое |
+|------|-------|-----------|
+| 01-DEFINITIONS.md | 6,037 слов | Определения программ, приложений, веб-приложений |
+| 02-COMMON-FUNCTIONS.md | 19,281 слов | Общие функции и компоненты |
+| 03-ARCHITECTURE.md | 28,606 слов | Четырехуровневая архитектура |
+| 04-THUB-CONCEPT.md | 35,677 слов | Концепция T-Hub и компонент-ориентированность |
+| 05-DATA-STRUCTURE.md | 24,053 слова | Структуры данных и хранение |
+| 06-ROADMAP.md | 21,361 слово | Дорожная карта развития 2026-2028 |
+
+Дополнительные материалы:
+- ADVANCED-FEATURES.md — Продвинутые функции и оптимизации
+- CODE_OF_CONDUCT.md — Правила поведения в сообществе
+- CONTRIBUTING.md — Инструкции по вкладу в проект
+- Dockerfile — Docker конфигурация для проекта
+
+## 💻 Практические примеры
+
+### Пример 1: Определение типа приложения
+
+Web 1.0 — статические страницы (1990-е)
+Web 2.0 — интерактивные приложения (2000-е)
+Web 3.0 — AI & персонализация (2010-е)
+Web 4.0 — децентрализованное (2020-е)
+
+### Пример 2: 4-уровневая архитектура в коде
+
+Уровень 1: OS Layer - ubuntu-20.04 (kernel 5.4)
+Уровень 2: Container Layer - docker run с node:18-alpine
+Уровень 3: Orchestration Layer - kubectl deployment с replicas
+Уровень 4: Microservices Layer - api-service, auth-service, database-service
+
+## 🔧 Компоненты T-Hub
+
+### 1. Component Registry
+Каталог всех доступных компонентов:
+- Authentication (JWT, OAuth 2.0, SAML)
+- Payment Processing (Stripe, PayPal, Crypto)
+- Storage (PostgreSQL, MongoDB, S3)
+- Messaging (RabbitMQ, Kafka, Redis)
+
+### 2. Dependency Resolution
+Автоматическое разрешение зависимостей:
+- Анализ требуемых компонентов
+- Проверка версий
+- Разрешение конфликтов
+- Кэширование решений
+
+### 3. Deduplication Engine
+Удаление дубликатов:
+- Поиск идентичных компонентов
+- Слияние версий
+- Оптимизация ресурсов
+
+### 4. Version Control Integration
+Управление версиями с Semantic Versioning
+
+## 🎯 Часто задаваемые вопросы
+
+### Q: Чем отличаются 4 уровня?
+A: Уровень 1 — аппаратная абстракция, Уровень 2 — изоляция окружения, Уровень 3 — управление, Уровень 4 — бизнес-логика
+
+### Q: Нужен ли мне Kubernetes?
+A: Нет, но T-Hub оптимизирован для Kubernetes. Можете использовать Docker Swarm.
+
+### Q: Какие типы приложений поддерживаются?
+A: Все типы веб-приложений: E-commerce, Social networks, CMS, SaaS и другие
+
+### Q: Как начать с T-Hub?
+A: Прочитайте 01-DEFINITIONS.md, затем 03-ARCHITECTURE.md, затем 04-THUB-CONCEPT.md
+
+## 📊 Статистика проекта
+
+| Метрика | Значение |
+|---------|----------|
+| Строк документации | 35,000+ |
+| Документов | 7+ основных |
+| Уровней архитектуры | 4 |
+| Функциональных кластеров | 9 |
+| Поддерживаемых типов приложений | 10+ |
+| Версия проекта | v1.0 |
+
+## 🚀 Roadmap 2026-2028
+
+**Q1 2026: Foundation**
+- Документация архитектуры завершена
+- Прототип Component Registry
+- Примеры микросервисов
+
+**Q2-Q3 2026: Implementation**
+- Полная реализация T-Hub
+- Kubernetes интеграция
+- Developer tools
+
+**Q4 2026: Community**
+- Открытый исходный код
+- Примеры и туториалы
+- Developer community
+
+**2027-2028: Ecosystem**
+- Marketplace компонентов
+- Certified providers
+- Enterprise support
+
+## 📞 Поддержка и контакты
+
+Документация:
+- GitHub Repository: https://github.com/svend4/info2
+- 01-DEFINITIONS.md — базовые концепции
+- 03-ARCHITECTURE.md — архитектура
+- 04-THUB-CONCEPT.md — T-Hub
+
+Вклад:
+- CONTRIBUTING.md — инструкции для разработчиков
+- CODE_OF_CONDUCT.md — правила поведения
+- GitHub Issues — баг-репорты и feature requests
+
+## 🎉 Лицензия
+
+TBD (будет определена)
+
+## 🌟 Статус проекта
+
+**Версия:** 1.0  
+**Статус:** ✅ Documentation Complete  
+**Следующий этап:** Implementation (Q2 2026)
 
 ---
 
-## Документация
-
-Полная документация проекта разбита на модули:
-
-### 📚 Основные документы
-
-1. **[01-DEFINITIONS.md](./01-DEFINITIONS.md)** — Базовые определения и концепции
-   - Что такое программа, приложение, веб-приложение
-   - Эволюция веб-технологий
-   - Типы и классификация приложений
-
-2. **[02-COMMON-FUNCTIONS.md](./02-COMMON-FUNCTIONS.md)** — Общие и уникальные функции
-   - Стандартные функции всех интернет-приложений (80-90% кода)
-   - Уникальные функции, различающие приложения (10-20% кода)
-   - Повторяющиеся паттерны и библиотеки
-   - Матрица: Общее vs Уникальное
+*Последнее обновление: 2026-01-24*  
+*Репозиторий: https://github.com/svend4/info2*
+
+**T-Hub — архитектура для будущего веб-приложений!** 🚀
+
+## Дополнительные компоненты архитектуры
+
+### Расширенное описание функциональных кластеров
+
+**Auth Cluster - Аутентификация и авторизация**
+- JWT (JSON Web Tokens) для stateless аутентификации
+- OAuth 2.0 для третьих сервисов
+- SAML для корпоративных систем
+- Multi-factor authentication (MFA)
+- Password management и хеширование
+- Session management и timeout
+- Role-based access control (RBAC)
+- Attribute-based access control (ABAC)
+
+**API Cluster - Управление API**
+- REST API дизайн и стандартизация
+- GraphQL поддержка для гибких запросов
+- gRPC для high-performance коммуникации
+- API Gateway для маршрутизации
+- Rate limiting для защиты
+- API versioning и backward compatibility
+- API documentation (OpenAPI/Swagger)
+- Мониторинг и логирование запросов
+
+**Data Cluster - Управление данными**
+- SQL базы данных (PostgreSQL, MySQL)
+- NoSQL решения (MongoDB, Cassandra)
+- Data warehousing (BigQuery, Redshift)
+- Data lakes для big data
+- ETL процессы (Extract-Transform-Load)
+- Data migration и синхронизация
+- Backup и disaster recovery
+- Data governance и compliance
+
+**Security Cluster - Безопасность**
+- Encryption in transit (TLS/SSL)
+- Encryption at rest (AES-256)
+- Key management services (KMS)
+- Secrets management (Vault, AWS Secrets Manager)
+- DDoS protection и WAF
+- Intrusion detection (IDS)
+- Vulnerability scanning
+- Security auditing и compliance (SOC 2, ISO 27001)
+
+**Cache Cluster - Кэширование**
+- Redis in-memory cache
+- Memcached для распределённого кэша
+- HTTP caching strategies
+- CDN для статических файлов
+- Query result caching
+- Session caching
+- Cache invalidation strategies
+- Cache warming и preloading
+
+**Queue Cluster - Очереди сообщений**
+- RabbitMQ для надёжной доставки
+- Apache Kafka для потоковой обработки
+- AWS SQS для облачных решений
+- Message prioritization
+- Deadletter queues для обработки ошибок
+- Consumer groups для масштабирования
+- Pub/Sub модель для распределённых систем
+- Event sourcing и CQRS паттерны
+
+**Analytics Cluster - Аналитика**
+- ELK Stack (Elasticsearch, Logstash, Kibana)
+- Prometheus для метрик
+- Grafana для визуализации
+- Data analysis и reporting
+- Machine learning интеграция
+- Real-time dashboards
+- Alert и notification system
+- Performance monitoring
+
+### Best Practices для каждого уровня
+
+**Уровень 1: OS Layer Best Practices**
+- Использовать LTS версии операционных систем
+- Настроить SELinux или AppArmor для безопасности
+- Оптимизировать kernel parameters
+- Регулярные обновления и security patches
+- Мониторинг системных ресурсов
+- Правильное разделение прав доступа
+- Настройка firewall правил
+- Регулярное резервное копирование
+
+**Уровень 2: Container Best Practices**
+- Минимизировать размер образов (alpine base)
+- Использовать multi-stage builds
+- Не запускать контейнеры от root
+- Регулярное обновление base images
+- Сканирование образов на уязвимости
+- Правильное управление secrets
+- Resource limits (CPU, Memory)
+- Health checks для контейнеров
+
+**Уровень 3: Orchestration Best Practices**
+- Использовать namespace для организации
+- Правильно настроить resource requests/limits
+- Настроить horizontal pod autoscaling
+- Использовать network policies для безопасности
+- Регулярное обновление Kubernetes версии
+- Мониторинг и логирование всех операций
+- Правильно настроить persistent storage
+- Использовать RBAC для контроля доступа
+
+**Уровень 4: Microservices Best Practices**
+- Единая ответственность для каждого сервиса
+- Асинхронная коммуникация где возможно
+- Circuit breaker паттерн для отказоустойчивости
+- Retry logic с exponential backoff
+- Proper error handling и graceful degradation
+- Логирование и трейсинг запросов
+- Versioning API для backward compatibility
+- Contracts и API specifications
+
+### Развёртывание и эксплуатация
+
+**Staging окружение**
+- Mirror продакшена для тестирования
+- Automated testing перед релизом
+- Performance testing и load testing
+- Security testing и penetration testing
+- User acceptance testing (UAT)
+- Rollback testing и disaster recovery drills
+
+**Production окружение**
+- High availability и redundancy
+- Load balancing через несколько инстансов
+- Database replication и failover
+- Automated monitoring и alerting
+- Automated backups и recovery procedures
+- Blue-green deployments для zero-downtime updates
+- Canary deployments для risk mitigation
+- Feature flags для gradual rollout
+
+### Мониторинг и оперирование
+
+**Метрики для мониторинга**
+- CPU, Memory, Disk utilization
+- Network throughput и latency
+- Application response time
+- Error rates и exception tracking
+- Database query performance
+- Cache hit ratio
+- Queue depth и processing time
+
+**Алерты и уведомления**
+- High CPU usage (>90%)
+- Out of memory conditions
+- Disk space running low (<10%)
+- API response time high (>1s)
+- Error rate threshold exceeded (>1%)
+- Database connection pool exhausted
+- Kubernetes pod restarts
+
+### Масштабирование стратегии
+
+**Горизонтальное масштабирование**
+- Добавление новых инстансов приложения
+- Load balancing между инстансами
+- Shared state в кэше/базе
+- Stateless design для приложений
+
+**Вертикальное масштабирование**
+- Увеличение ресурсов на машине
+- Оптимизация приложения
+- Улучшение алгоритмов
+- Использование более мощного iron
+
+**Кэширование и оптимизация**
+- Multi-level caching strategy
+- Database query optimization
+- Index optimization
+- Асинхронная обработка тяжёлых операций
 
-3. **[03-ARCHITECTURE.md](./03-ARCHITECTURE.md)** — Архитектура 4-уровневой системы
-   - Детальное описание каждого уровня
-   - Функциональные кластеры (Authentication, API, Data, UI, Security, etc.)
-   - Механизм дедупликации
-   - Взаимодействие уровней
-
-4. **[04-THUB-CONCEPT.md](./04-THUB-CONCEPT.md)** — Концептуальная документация T-Hub
-   - Философия и ключевые принципы
-   - Content-Addressed Storage (CAS)
-   - Автоматическая дедупликация (3 уровня)
-   - Граф зависимостей
-   - Версионирование и миграции
-   - Сборка приложений
-   - Преимущества T-Hub
-
-5. **[05-DATA-STRUCTURE.md](./05-DATA-STRUCTURE.md)** — Структура данных и схема БД
-   - PostgreSQL схема
-   - JSON Schema для компонентов
-   - API Endpoints
-   - GraphQL Schema
-   - Elasticsearch Index
-   - Redis Cache Strategy
-
-6. **[06-ROADMAP.md](./06-ROADMAP.md)** — Детальный план реализации
-   - Фаза 0: Исследование и подготовка (1-2 месяца)
-   - Фаза 1: MVP (3-4 месяца)
-   - Фаза 2: Beta Release (4-6 месяцев)
-   - Фаза 3: Production Release (6-12 месяцев)
-   - Фаза 4: Growth & Scale (12+ месяцев)
-   - Оценка ресурсов и бюджета
-   - Риски и митигация
-   - KPI метрики
-
----
-
-## Прототип
-
-В директории `prototype/` находится работающий прототип T-Hub:
-
-```
-prototype/
-├── package.json              # Зависимости проекта
-├── cli/
-│   └── index.js             # CLI интерфейс
-├── core/
-│   ├── deduplication.js     # Движок дедупликации
-│   └── dependency-resolver.js  # Разрешение зависимостей
-├── api/                      # REST API (будет добавлено)
-└── examples/                 # Примеры использования
-```
-
-### Установка прототипа
-
-```bash
-cd prototype
-npm install
-npm link  # Для глобальной установки CLI
-```
-
-### Использование CLI
-
-```bash
-# Инициализация проекта
-thub init
-
-# Публикация компонента
-thub publish ./my-component.js --name my-component --category utilities
-
-# Поиск компонентов
-thub search "jwt authentication"
-
-# Установка компонента
-thub install jwt-generator@2.1.3
-
-# Информация о компоненте
-thub info jwt-generator
-
-# Сборка приложения
-thub build
-
-# Поиск дубликатов
-thub deduplicate
-
-# Статистика проекта
-thub stats
-```
-
----
-
-## Ключевые возможности
-
-### 🔍 Автоматическая дедупликация
-
-**3 уровня обнаружения дубликатов:**
-
-1. **Exact Match** — точное совпадение (SHA-256 hash)
-2. **Normalized Match** — игнорирование форматирования
-3. **Semantic Match** — семантическая схожесть кода
-
-```javascript
-const dedup = new DeduplicationEngine(registry);
-
-// Проверка при публикации
-const result = await dedup.registerComponent(component);
-
-if (result.status === 'duplicate') {
-  console.log('Компонент уже существует!');
-}
-```
-
-### 📦 Умное разрешение зависимостей
-
-```javascript
-const resolver = new DependencyResolver(registry);
-
-// Построение графа зависимостей
-const graph = await resolver.buildDependencyGraph(component);
-
-// Топологическая сортировка (порядок загрузки)
-const buildOrder = resolver.topologicalSort(graph);
-
-// Проверка безопасности обновления
-const safety = await resolver.checkUpdateSafety('jwt-gen', '3.0.0');
-```
-
-### 🏗️ Декларативная сборка приложений
-
-```yaml
-# myapp.thub.yaml
-app:
-  name: "MyEcommerceApp"
-  version: "1.0.0"
-
-components:
-  backend:
-    - jwt-generator@2.1.3
-    - postgres-orm@5.1.2
-    - stripe-integration@2.5.0
-    - ./src/shopping-cart.js  # Уникальный код
-
-  frontend:
-    - react@18.2.0
-    - material-ui@5.11.0
-    - ./src/ProductCard.jsx    # Уникальный код
-```
-
----
-
-## Преимущества
-
-### 💾 Экономия хранилища
-
-```
-Традиционный подход:
-  1000 приложений × 10 MB = 10 GB
-
-T-Hub подход:
-  Общий код: 8 MB (единожды)
-  Уникальный код: 2 GB
-  Итого: 2 GB
-
-Экономия: 80%
-```
-
-### ⚡ Ускорение развёртывания
-
-```
-Традиционный:
-  Download: 10 MB
-  Build: 30s
-  Total: ~40s
-
-T-Hub:
-  Download: 2 MB (только уникальный код)
-  Link shared: instant
-  Build: 10s
-  Total: ~12s
-
-Ускорение: 3-4x
-```
-
-### 🔒 Быстрые обновления безопасности
-
-```
-Традиционный:
-  Security patch → 1000 приложений
-  Каждое нужно пересобрать
-  Время: дни/недели
-
-T-Hub:
-  Security patch → 1 компонент
-  Все приложения получают мгновенно
-  Время: минуты
-```
-
----
-
-## Сравнение с аналогами
-
-| Характеристика | npm/PyPI | GitHub | T-Hub |
-|---------------|----------|--------|-------|
-| **Дедупликация** | На уровне пакетов | Нет | Content-based |
-| **Проверка качества** | Добровольная | Нет | Автоматическая |
-| **Граф зависимостей** | Дерево (дубликаты) | N/A | DAG (без дубликатов) |
-| **Безопасность** | Частичная | Частичная | Полная |
-
----
-
-## Технологический стек
-
-### Backend
-- **API**: Node.js (Fastify/NestJS) или Go (Gin)
-- **Database**: PostgreSQL + Redis
-- **Storage**: S3-compatible (MinIO/AWS S3)
-- **Search**: Elasticsearch
-- **Queue**: RabbitMQ/Kafka
-
-### Frontend
-- **Framework**: React + Next.js
-- **UI**: Material-UI / Tailwind CSS
-- **State**: Redux Toolkit
-
-### DevOps
-- **Container**: Docker + Kubernetes
-- **CI/CD**: GitHub Actions
-- **Monitoring**: Prometheus + Grafana
-- **Logging**: ELK Stack
-
----
-
-## Бизнес-модель
-
-### Open Core
-- **Free tier**: Публичный реестр, базовые функции
-- **Pro tier** ($29/месяц): Приватные компоненты, аналитика
-- **Enterprise**: Private registries, SLA, support
-
-### Marketplace
-- Платные компоненты (70% автору, 30% платформе)
-- Консалтинг и кастомная разработка
-- Training и сертификация
-
----
-
-## Roadmap
-
-- ✅ **Q1 2024**: Исследование и прототип
-- 🚧 **Q2-Q3 2024**: MVP (базовый реестр, дедупликация, CLI)
-- 📅 **Q4 2024 - Q1 2025**: Beta (dependency resolver, security, search)
-- 📅 **Q2-Q3 2025**: Production (Kubernetes, ML, Enterprise)
-- 📅 **2026+**: Global expansion, ecosystem
-
----
-
-## Метрики успеха
-
-### Целевые показатели (Production):
-
-- 📦 **100,000+** компонентов в реестре
-- 👥 **10,000+** активных разработчиков
-- 🚀 **1,000+** приложений в production
-- 💰 **$1M+** ARR (Annual Recurring Revenue)
-- ⏱️ **99.9%** uptime
-- ⚡ **<50ms** средняя латентность API
-
----
-
-## Contributing
-
-Мы приветствуем вклад в проект! Пожалуйста, ознакомьтесь с нашими гайдлайнами:
-
-1. Fork репозиторий
-2. Создайте feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit изменения (`git commit -m 'Add amazing feature'`)
-4. Push в branch (`git push origin feature/amazing-feature`)
-5. Откройте Pull Request
-
----
-
-## Лицензия
-
-MIT License - см. файл [LICENSE](LICENSE)
-
----
-
-## Контакты
-
-- **Website**: https://thub.io (в разработке)
-- **GitHub**: https://github.com/thub-io/thub
-- **Email**: team@thub.io
-- **Twitter**: @thub_io
-
----
-
-## Цитата
-
-> "T-Hub представляет собой парадигмальный сдвиг в подходе к разработке программного обеспечения — от дублирования к переиспользованию, от хаоса к порядку, от миллионов копий к уникальным компонентам."
-
----
-
-**T-Hub: Уникальность. Качество. Эффективность.**
-
-**Построим будущее без дублирования кода! 🚀**
